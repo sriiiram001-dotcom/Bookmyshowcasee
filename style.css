@@ -1,0 +1,182 @@
+/* ---------- Colour variables ---------- */
+:root {
+  --indigo: #2b2d77;
+  --indigo-dark: #1d1f55;
+  --coral: #ff6b5b;
+  --coral-dark: #e9523f;
+  --bg: #f5f6fb;
+  --white: #ffffff;
+  --text: #22243a;
+  --border: #d5d8ea;
+  --error: #d6204f;
+  --success: #1f9d55;
+}
+
+/* ---------- Reset and base ---------- */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+  font-size: 1.05rem;
+  line-height: 1.6;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+main { flex: 1; }
+
+/* Visible keyboard focus */
+:focus-visible { outline: 3px solid var(--coral); outline-offset: 3px; }
+
+/* ---------- Header ---------- */
+.site-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 18px 6vw;
+  background: var(--indigo);
+  color: var(--white);
+}
+.logo {
+  font-size: 1.7rem;
+  font-weight: 800;
+  color: var(--white);
+  text-decoration: none;
+}
+.logo span { color: var(--coral); }
+.tagline { font-size: 0.95rem; opacity: 0.9; }
+
+/* ---------- Intro ---------- */
+.intro {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 50px 6vw 20px;
+  text-align: center;
+}
+.intro h1 { font-size: clamp(1.8rem, 5vw, 2.8rem); color: var(--indigo); line-height: 1.2; margin-bottom: 12px; }
+
+/* ---------- Booking layout (side by side on desktop) ---------- */
+.booking {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 28px;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 20px 6vw 60px;
+  align-items: start;
+}
+
+/* ---------- Cards ---------- */
+.card {
+  background: var(--white);
+  border-radius: 18px;
+  padding: 28px;
+  box-shadow: 0 6px 24px rgba(43, 45, 119, 0.1);
+}
+.card h2 { font-size: 1.4rem; color: var(--indigo); margin-bottom: 18px; }
+
+/* ---------- Form ---------- */
+.field { display: grid; gap: 6px; margin-bottom: 18px; }
+label { font-weight: 600; }
+
+input[type="text"],
+input[type="number"],
+select {
+  width: 100%;
+  padding: 13px;
+  border: 2px solid var(--border);
+  border-radius: 10px;
+  background: var(--white);
+  font-family: inherit;
+  font-size: 1rem;
+  color: var(--text);
+}
+input.invalid, select.invalid { border-color: var(--error); }
+input.valid, select.valid { border-color: var(--success); }
+.error { min-height: 1.2em; font-size: 0.9rem; color: var(--error); }
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-block;
+  padding: 14px 34px;
+  border: 0;
+  border-radius: 50px;
+  background: var(--coral);
+  color: var(--white);
+  font-family: inherit;
+  font-size: 1.05rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+}
+.btn:hover { background: var(--coral-dark); transform: translateY(-2px); }
+
+/* ---------- Summary box ---------- */
+.summary { background: var(--indigo); color: var(--white); }
+.summary h2 { color: var(--white); }
+.hint { margin-bottom: 14px; font-size: 0.95rem; color: #ffd9d4; }
+.summary-list div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+.summary-list dd { font-weight: 700; }
+.summary-list .total { border-bottom: 0; font-size: 1.35rem; color: var(--coral); }
+
+/* ---------- Confirmation page ---------- */
+.confirm { max-width: 560px; margin: 0 auto; padding: 50px 6vw; text-align: center; }
+.confirm h1 { font-size: 2.4rem; color: var(--indigo); margin-bottom: 8px; }
+.confirm .btn { margin-top: 28px; }
+
+.ticket {
+  margin-top: 28px;
+  background: var(--white);
+  border-radius: 18px;
+  overflow: hidden;
+  text-align: left;
+  box-shadow: 0 6px 24px rgba(43, 45, 119, 0.15);
+}
+.ticket-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 24px;
+  background: var(--coral);
+  color: var(--white);
+}
+.ticket-head strong { font-size: 1.3rem; letter-spacing: 1px; }
+.ticket-body { padding: 8px 24px 20px; border-top: 3px dashed var(--bg); }
+.ticket-body div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--bg);
+}
+.ticket-body dt { color: #5d6080; }
+.ticket-body dd { font-weight: 700; text-align: right; word-break: break-word; }
+.ticket-body .total { border-bottom: 0; font-size: 1.25rem; color: var(--indigo); }
+
+/* ---------- Footer ---------- */
+.site-footer { padding: 22px; background: var(--indigo-dark); color: var(--white); text-align: center; }
+
+/* ---------- Responsive: stack on tablet and mobile ---------- */
+@media (max-width: 800px) {
+  .booking { grid-template-columns: 1fr; }
+}
+@media (max-width: 480px) {
+  .site-header { justify-content: center; text-align: center; }
+  .card { padding: 20px; }
+  .confirm h1 { font-size: 1.9rem; }
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}

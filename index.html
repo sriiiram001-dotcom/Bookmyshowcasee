@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="BookMyShowcase: book tickets for concerts, movies, comedy, sports and theatre.">
+  <title>BookMyShowcase | Book Event Tickets</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header">
+    <a class="logo" href="index.html">BookMy<span>Showcase</span></a>
+    <p class="tagline">Your seat. Your show. Booked in seconds.</p>
+  </header>
+
+  <main>
+
+    <!-- Intro -->
+    <section class="intro" aria-labelledby="intro-title">
+      <h1 id="intro-title">Book tickets for the events you love</h1>
+      <p>
+        Choose an event, enter how many tickets you need, and see your total
+        cost instantly. Fill in the form below to confirm your booking.
+      </p>
+    </section>
+
+    <!-- Booking form and live summary -->
+    <section class="booking" aria-label="Ticket booking">
+
+      <form id="bookingForm" class="card" novalidate>
+        <h2>Your details</h2>
+
+        <div class="field">
+          <label for="name">Full name</label>
+          <input type="text" id="name" name="name" autocomplete="name" placeholder="e.g. Priya Kumar">
+          <span class="error" id="nameError" role="alert"></span>
+        </div>
+
+        <div class="field">
+          <label for="event">Event type</label>
+          <select id="event" name="event">
+            <option value="">Choose an event</option>
+            <option value="Concert">Concert</option>
+            <option value="Movie">Movie</option>
+            <option value="Stand-up Comedy">Stand-up Comedy</option>
+            <option value="Sports Match">Sports Match</option>
+            <option value="Theatre Play">Theatre Play</option>
+          </select>
+          <span class="error" id="eventError" role="alert"></span>
+        </div>
+
+        <div class="field">
+          <label for="tickets">Number of tickets (1 to 10)</label>
+          <input type="number" id="tickets" name="tickets" min="1" max="10" value="1">
+          <span class="error" id="ticketsError" role="alert"></span>
+        </div>
+
+        <button type="submit" class="btn">Book now</button>
+      </form>
+
+      <aside class="card summary" aria-labelledby="summary-title">
+        <h2 id="summary-title">Booking summary</h2>
+        <div aria-live="polite">
+          <p id="summaryHint" class="hint">Select an event and tickets to see the total.</p>
+          <dl class="summary-list">
+            <div><dt>Price per ticket</dt><dd id="sumPrice">&#8377;0.00</dd></div>
+            <div><dt>Tickets</dt><dd id="sumTickets">0</dd></div>
+            <div><dt>Subtotal</dt><dd id="sumSubtotal">&#8377;0.00</dd></div>
+            <div><dt>GST (18%)</dt><dd id="sumGst">&#8377;0.00</dd></div>
+            <div class="total"><dt>Total</dt><dd id="sumTotal">&#8377;0.00</dd></div>
+          </dl>
+        </div>
+      </aside>
+
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <p>&copy; 2027 BookMyShowcase. All rights reserved.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Booking confirmed | BookMyShowcase</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <a class="logo" href="index.html">BookMy<span>Showcase</span></a>
+    <p class="tagline">Your seat. Your show. Booked in seconds.</p>
+  </header>
+
+  <main class="confirm">
+    <h1 id="confirmTitle">Booking confirmed!</h1>
+    <p id="confirmMessage">Loading your booking...</p>
+
+    <!-- Ticket-style card, filled in by script.js -->
+    <article id="ticketCard" class="ticket" hidden>
+      <div class="ticket-head">
+        <span>Booking ID</span>
+        <strong id="tBookingId"></strong>
+      </div>
+      <dl class="ticket-body">
+        <div><dt>Name</dt><dd id="tName"></dd></div>
+        <div><dt>Event</dt><dd id="tEvent"></dd></div>
+        <div><dt>Tickets</dt><dd id="tTickets"></dd></div>
+        <div><dt>Price per ticket</dt><dd id="tPrice"></dd></div>
+        <div><dt>Subtotal</dt><dd id="tSubtotal"></dd></div>
+        <div><dt>GST (18%)</dt><dd id="tGst"></dd></div>
+        <div class="total"><dt>Grand total</dt><dd id="tTotal"></dd></div>
+      </dl>
+    </article>
+
+    <a id="anotherBtn" href="index.html" class="btn">Book another ticket</a>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2027 BookMyShowcase. All rights reserved.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
